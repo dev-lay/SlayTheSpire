@@ -1,6 +1,6 @@
 # SlayTheSpire (Java)
 
-A console-based, turn-based deck-building roguelike inspired by *Slay the Spire*, written in Java as a one-week team project.
+A turn-based deck-building roguelike inspired by *Slay the Spire*, written in Java as a one-week team project.
 
 The player climbs a map of floors, fights monsters, elites and a final boss, and collects cards and relics along the way. Between fights they can rest, upgrade cards, or spend gold at shops.
 
