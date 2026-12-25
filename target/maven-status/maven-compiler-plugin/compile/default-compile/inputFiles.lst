@@ -1,0 +1,10 @@
+C:\webDev\java\SlayTheSpire\src\main\java\App.java
+C:\webDev\java\SlayTheSpire\src\main\java\cards\Card.java
+C:\webDev\java\SlayTheSpire\src\main\java\deck\DeckManager.java
+C:\webDev\java\SlayTheSpire\src\main\java\engine\GameEngine.java
+C:\webDev\java\SlayTheSpire\src\main\java\entities\Enemy.java
+C:\webDev\java\SlayTheSpire\src\main\java\entities\Player.java
+C:\webDev\java\SlayTheSpire\src\main\java\interfaces\CardCommand.java
+C:\webDev\java\SlayTheSpire\src\main\java\interfaces\TurnListener.java
+C:\webDev\java\SlayTheSpire\src\main\java\map\SpireMapNode.java
+C:\webDev\java\SlayTheSpire\src\main\java\persistence\SaveManager.java
