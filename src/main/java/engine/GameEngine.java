@@ -16,12 +16,16 @@ public class GameEngine {
     private SaveManager saveManager;
     public GameEngine(){};
     private void resolveDeckEpoch(){};
-    public void startNewRun(){
-        player=new Player();
-        for(int i=0;i<=15;i++){
-        
+    String name;
+
+   public void startNewRun(String playerName) {
+     name = (playerName == null || playerName.isBlank()) ? "Hero" : playerName.trim();
+     Player player=new Player(name,80);
+
+   }
+   public String getPlayer(){
+            return name;
         }
-    };
     public void moveToNode(SpireMapNode node){
 
     }
