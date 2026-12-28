@@ -43,7 +43,7 @@ public abstract class Enemy extends Combatant {
         return Math.max(0, damage);
     }
 
-    protected void setIntent(IntentType intent, int amount) {
+    public void setIntent(IntentType intent, int amount) {
         this.currentIntent = intent;
         this.intentAmount = amount;
     }

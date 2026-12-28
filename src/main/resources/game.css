@@ -1,0 +1,119 @@
+.screen {
+  -fx-background-color:
+    #07080e, radial-gradient(center 50% 40%, radius 70%, #252b45, transparent);
+  -fx-padding: 30px;
+}
+.campfire-screen {
+  -fx-background-color:
+    #07080e, radial-gradient(center 50% 100%, radius 80%, #8a3d16, transparent);
+}
+.title {
+  -fx-font-size: 36px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #e8b95d;
+  -fx-effect: dropshadow(gaussian, #e08a32, 16, 0.3, 0, 0);
+}
+.heading {
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #f4ead2;
+}
+.info {
+  -fx-font-size: 12px;
+  -fx-text-fill: #c4c6da;
+  -fx-text-alignment: center;
+}
+.block {
+  -fx-text-fill: #7fc4ff;
+  -fx-font-weight: bold;
+}
+.intent {
+  -fx-text-fill: #ff9d7a;
+  -fx-font-weight: bold;
+}
+.energy {
+  -fx-font-size: 22px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #ffd17a;
+}
+.price {
+  -fx-text-fill: #ffd17a;
+  -fx-font-weight: bold;
+}
+.cost {
+  -fx-background-color: #e8a63f;
+  -fx-background-radius: 50;
+  -fx-text-fill: #25140a;
+  -fx-font-weight: bold;
+  -fx-padding: 4 11 4 11;
+}
+.card-name {
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-text-fill: white;
+}
+
+.panel {
+  -fx-padding: 25px;
+  -fx-background-color:
+    #06070c, #5c6286, linear-gradient(to bottom, #252a42, #141726);
+  -fx-background-insets:
+    7 0 -7 0,
+    0,
+    2;
+  -fx-background-radius: 16, 16, 14;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 25, 0.2, 0, 14);
+}
+.enemy-panel {
+  -fx-background-color:
+    #16070b, #a04a55, linear-gradient(to bottom, #3b202b, #1b1018);
+}
+.hp-bar > .track {
+  -fx-background-color: #090a10;
+  -fx-background-radius: 8;
+}
+.hp-bar > .bar {
+  -fx-background-color: linear-gradient(to bottom, #f0685f, #8d222e);
+  -fx-background-radius: 8;
+}
+
+.game-card,
+.action-button {
+  -fx-cursor: hand;
+}
+.game-card {
+  -fx-padding: 12;
+  -fx-background-color:
+    #0a0710, #c9a15c, linear-gradient(to bottom, #3a3154, #181426);
+  -fx-background-insets:
+    6 0 -6 0,
+    0,
+    3;
+  -fx-background-radius: 12, 12, 9;
+}
+.game-card:hover {
+  -fx-translate-y: -12;
+  -fx-effect: dropshadow(gaussian, rgba(255, 200, 100, 0.7), 20, 0.3, 0, 0);
+}
+.action-button {
+  -fx-padding: 13 32 13 32;
+  -fx-text-fill: #fff3d2;
+  -fx-font-weight: bold;
+  -fx-background-color:
+    #3d111a, #ffd58a, linear-gradient(to bottom, #d65c4b, #752432);
+  -fx-background-insets:
+    5 0 -5 0,
+    0,
+    2;
+  -fx-background-radius: 10, 10, 8;
+}
+.action-button:hover {
+  -fx-effect: dropshadow(gaussian, #d15a45, 18, 0.3, 0, 0);
+}
+.action-button:pressed,
+.game-card:pressed {
+  -fx-translate-y: 3;
+}
+.game-card:disabled {
+  -fx-opacity: 0.45;
+}

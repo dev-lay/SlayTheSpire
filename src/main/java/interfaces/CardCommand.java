@@ -1,5 +1,8 @@
 package interfaces;
-import entities.*;
+
+import entities.Enemy;
+import entities.Player;
+
 public interface CardCommand {
-    void execute(Player p, Enemy e);
+    void execute(Player player, Enemy target);
 }

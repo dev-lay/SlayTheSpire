@@ -1,5 +1,4 @@
 package entities;
-
 import cards.Card;
 import relics.Relic;
 import java.util.ArrayList;

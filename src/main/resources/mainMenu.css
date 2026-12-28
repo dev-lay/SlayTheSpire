@@ -1,0 +1,116 @@
+.main-menu {
+  -fx-background-color:
+    #05060a,
+    radial-gradient(
+      center 50% 100%,
+      radius 70%,
+      rgba(190, 70, 35, 0.4),
+      transparent
+    ),
+    radial-gradient(
+      center 50% 40%,
+      radius 65%,
+      rgba(55, 48, 100, 0.55),
+      transparent
+    );
+  -fx-padding: 40px;
+}
+
+/* RAISED PANEL: side edge, bevel, face */
+.menu-card {
+  -fx-background-color:
+    #07070d, linear-gradient(to bottom, #6a6488, #262439 20%, #15131f),
+    linear-gradient(to bottom, #201d31, #100f1a);
+  -fx-background-insets:
+    8 0 -8 0,
+    0,
+    2;
+  -fx-background-radius: 18, 18, 16;
+  -fx-padding: 40px 45px 30px 45px;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 40, 0.25, 0, 20);
+}
+
+/* TITLE: stacked copies create the depth */
+.game-title,
+.game-title-depth {
+  -fx-font-family: "Monospaced";
+  -fx-font-size: 38px;
+  -fx-font-weight: bold;
+}
+
+.game-title {
+  -fx-text-fill: linear-gradient(to bottom, #fff1c4, #e8b95d 55%, #b9762c);
+  -fx-effect: dropshadow(gaussian, rgba(224, 138, 50, 0.75), 18, 0.2, 0, 0);
+}
+
+.game-title-depth {
+  -fx-text-fill: #5a2c14;
+}
+
+.game-subtitle {
+  -fx-font-family: "Monospaced";
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #9598b8;
+}
+
+/* INPUT: pressed into the panel */
+.player-name {
+  -fx-background-color:
+    linear-gradient(to bottom, #000000, #4a4766),
+    linear-gradient(to bottom, #07080e, #151827 35%, #191d2e);
+  -fx-background-insets: 0, 2;
+  -fx-background-radius: 8, 6;
+  -fx-text-fill: #eee6d5;
+  -fx-prompt-text-fill: #767b96;
+  -fx-padding: 14px;
+  -fx-font-family: "Monospaced";
+  -fx-font-size: 13px;
+}
+
+.player-name:focused {
+  -fx-background-color:
+    #e5ad50, linear-gradient(to bottom, #07080e, #151827 35%, #191d2e);
+  -fx-effect: dropshadow(gaussian, rgba(217, 155, 67, 0.55), 12, 0.25, 0, 0);
+}
+
+/* START BUTTON: thick lower edge that sinks when pressed */
+.start-button {
+  -fx-background-color:
+    #3d111a, linear-gradient(to bottom, #ffd58a, #9a5a2a),
+    linear-gradient(to bottom, #d65c4b, #a2333a 50%, #752432);
+  -fx-background-insets:
+    6 0 -6 0,
+    0,
+    2;
+  -fx-background-radius: 10, 10, 8;
+  -fx-text-fill: #fff3d2;
+  -fx-font-family: "Monospaced";
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-padding: 15px 36px;
+  -fx-cursor: hand;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 12, 0.3, 0, 8);
+}
+
+.start-button:hover {
+  -fx-background-color:
+    #4a1620, linear-gradient(to bottom, #fff0c0, #c07a35),
+    linear-gradient(to bottom, #f07358, #bd3f40 50%, #8a2b36);
+  -fx-effect: dropshadow(gaussian, rgba(240, 105, 70, 0.7), 22, 0.3, 0, 0);
+}
+
+.start-button:pressed {
+  -fx-background-insets:
+    2 0 -2 0,
+    0,
+    2;
+  -fx-translate-y: 4px;
+}
+
+.game-footer {
+  -fx-font-family: "Monospaced";
+  -fx-font-size: 10px;
+  -fx-text-fill: #6c6e8a;
+  -fx-padding: 10px 0 0 0;
+}

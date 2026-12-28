@@ -1,0 +1,184 @@
+/* ===== MAP BACKGROUND ===== */
+.map-background {
+  -fx-background-color:
+    #05070c,
+    radial-gradient(
+      center 50% 0%,
+      radius 60%,
+      rgba(150, 45, 55, 0.35),
+      transparent
+    ),
+    radial-gradient(
+      center 50% 55%,
+      radius 75%,
+      rgba(52, 66, 96, 0.65),
+      transparent
+    );
+}
+
+/* Raised stone slab the map sits on */
+.map-pane {
+  -fx-background-color:
+    linear-gradient(to bottom, #3b4258, #10131d),
+    radial-gradient(center 50% 40%, radius 80%, #20283a, #121724 60%, #0a0d15);
+  -fx-background-insets: 0, 2;
+  -fx-background-radius: 20, 18;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 30, 0.25, 0, 12);
+}
+
+/* ===== PATHS ===== */
+.map-path-shadow {
+  -fx-stroke: rgba(0, 0, 0, 0.6);
+  -fx-stroke-width: 5px;
+  -fx-stroke-line-cap: round;
+}
+
+.map-path {
+  -fx-stroke: #59657f;
+  -fx-stroke-width: 3.5px;
+  -fx-stroke-line-cap: round;
+  -fx-stroke-dash-array: 5 10;
+}
+
+.map-path-active {
+  -fx-stroke: #e8b95d;
+  -fx-stroke-width: 4px;
+  -fx-stroke-line-cap: round;
+  -fx-effect: dropshadow(gaussian, rgba(232, 185, 93, 0.7), 8, 0.3, 0, 0);
+}
+
+/* ===== NODE DECORATION ===== */
+.node-shadow {
+  -fx-fill: radial-gradient(radius 100%, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.node-backing {
+  -fx-fill: #121724;
+}
+
+.node-halo {
+  -fx-fill: transparent;
+  -fx-stroke: #ffd98a;
+  -fx-stroke-width: 2.5px;
+}
+
+.node-icon-shape {
+  -fx-fill: linear-gradient(to bottom, #fffaf0, #d9cdb4);
+}
+
+.node-icon {
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 2, 0.3, 0, 2);
+}
+
+/* ===== 3D NODE =====
+   Layers from back to front: side edge, metal rim, groove, face, shine. */
+.map-node {
+  -fx-background-radius: 100;
+  -fx-background-insets:
+    5 0 -6 0,
+    0,
+    4,
+    6,
+    7 12 28 12;
+  -fx-padding: 0;
+  -fx-cursor: hand;
+}
+
+.monster-node {
+  -fx-background-color:
+    #2b0f16,
+    linear-gradient(from 20% 0% to 80% 100%, #f0b2a0, #7a3a38 55%, #f0b2a0),
+    #140d14,
+    radial-gradient(center 40% 30%, radius 75%, #d0675c, #8d353f 55%, #3f1622),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0.02)
+    );
+}
+
+.elite-node {
+  -fx-background-color:
+    #260a22,
+    linear-gradient(from 20% 0% to 80% 100%, #ff9fc0, #7b2752 55%, #ff9fc0),
+    #140d14,
+    radial-gradient(center 40% 30%, radius 75%, #c94478, #7a2158 55%, #2f0c2e),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0.02)
+    );
+}
+
+.campfire-node {
+  -fx-background-color:
+    #3a1c0a,
+    linear-gradient(from 20% 0% to 80% 100%, #ffe2a0, #8f5a20 55%, #ffe2a0),
+    #140d14,
+    radial-gradient(center 40% 30%, radius 75%, #f2a640, #b35a1c 55%, #4d210f),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0.02)
+    );
+}
+
+.shop-node {
+  -fx-background-color:
+    #07231f,
+    linear-gradient(from 20% 0% to 80% 100%, #c4f4df, #2f6e61 55%, #c4f4df),
+    #140d14,
+    radial-gradient(center 40% 30%, radius 75%, #52b49a, #236a65 55%, #0c2c31),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0.02)
+    );
+}
+
+.boss-node {
+  -fx-background-color:
+    #32080c,
+    linear-gradient(from 20% 0% to 80% 100%, #ffe4a8, #8a5a1e 55%, #ffe4a8),
+    #140d14,
+    radial-gradient(center 40% 30%, radius 75%, #f0563f, #9c1f30 55%, #35091a),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0.02)
+    );
+}
+
+/* ===== HOVER / PRESS ===== */
+.map-node:hover {
+  -fx-scale-x: 1.12;
+  -fx-scale-y: 1.12;
+  -fx-translate-y: -3px;
+  -fx-effect: dropshadow(gaussian, rgba(255, 217, 138, 0.8), 20, 0.35, 0, 0);
+}
+
+.map-node:pressed {
+  -fx-translate-y: 3px;
+  -fx-background-insets:
+    2 0 -2 0,
+    0,
+    4,
+    6,
+    7 12 28 12;
+}
+
+/* ===== UNAVAILABLE / VISITED ===== */
+.map-node:disabled {
+  -fx-opacity: 0.55;
+  -fx-cursor: default;
+}
+
+.boss-node:disabled {
+  -fx-opacity: 0.85;
+  -fx-effect: dropshadow(gaussian, rgba(235, 75, 65, 0.6), 28, 0.35, 0, 0);
+}
+
+.visited-node:disabled {
+  -fx-opacity: 0.9;
+  -fx-effect: dropshadow(gaussian, rgba(232, 185, 93, 0.85), 14, 0.45, 0, 0);
+}
