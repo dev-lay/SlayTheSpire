@@ -9,16 +9,28 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import map.SpireMapNode;
 import ui.*;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 
 public class App extends Application {
     private Stage stage;
     private Scene scene;
     private final GameEngine engine = new GameEngine();
+    private MediaPlayer music; 
 
+private void startMusic() {
+    var file = getClass().getResource("/music.mp3");
+    if (file == null) return; // no file, no music
+    music = new MediaPlayer(new Media(file.toExternalForm()));
+    music.setCycleCount(MediaPlayer.INDEFINITE);
+    music.setVolume(0.4);
+    music.play();
+}
     @Override
     public void start(Stage stage) {
         this.stage = stage;
         showMainMenu();
+        startMusic();
         stage.setTitle("Slay the Spire");
         stage.show();
     }
@@ -61,7 +73,7 @@ public class App extends Application {
         showCombat(new CombatView(engine,
                 () -> afterCombat(gold, hp, cards, relics)));
     }
-
+   
     private void showCombat(CombatView combat) {
         showWithLink(combat.getRoot(), "Map", () -> {
             MapView map = new MapView(engine, () -> {});
