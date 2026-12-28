@@ -32,8 +32,14 @@ public class CombatView {
         VBox foe = UiKit.fighter(UiKit.name(e), UiKit.hp(e),
                 UiKit.maxHp(e), UiKit.block(e));
         foe.getStyleClass().add("enemy-panel");
-        foe.getChildren().add(
-                UiKit.label("Intent: " + UiKit.intent(e), "intent"));
+     foe.getChildren().add(0, Icons.enemy(e));
+
+String type = UiKit.intent(e);
+int amount = e.getIntentAmount();
+HBox intent = new HBox(8, Icons.intent(type),
+        UiKit.label(type + (amount > 0 ? " " + amount : ""), "intent"));
+intent.setAlignment(Pos.CENTER);
+foe.getChildren().add(intent);
 
         HBox arena = new HBox(150, hero, foe);
         arena.setAlignment(Pos.CENTER);

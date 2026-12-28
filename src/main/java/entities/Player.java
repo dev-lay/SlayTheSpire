@@ -8,7 +8,6 @@ import java.util.List;
 public class Player extends Combatant {
 
     private static final int MAX_ENERGY = 3;
-
     private int energy;
     private int gold;
     private List<Card> deck;

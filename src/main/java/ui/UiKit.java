@@ -6,8 +6,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
-final class UiKit {
-    // CHECK: rename these getters to match your classes
+public final class UiKit {
     static int hp(Player p)          { return p.getHp(); }
     static int maxHp(Player p)       { return p.getMaxHp(); }
     static int block(Player p)       { return p.getBlock(); }
@@ -18,6 +17,7 @@ final class UiKit {
     static String intent(Enemy e)    { return String.valueOf(e.getIntent()); }
     static String name(Card c)       { return c.getName(); }
     static String text(Card c)       { return c.getType()+ " • " +c.getRarity(); }
+    public static javafx.scene.Cursor cursor() { return Icons.cursor(); }
 
     static Label label(String text, String style) {
         Label l = new Label(text);
