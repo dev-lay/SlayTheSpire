@@ -7,14 +7,14 @@ public class Strike extends AttackCard {
     private static final int UPGRADED_DAMAGE = 9;
 
     public Strike() {
-        super("Strike", 1, Rarity.COMMON, 6);
+        super("Strike", 1, Rarity.COMMON, 6,"Deal {damage} damage");
     }
 
-    @Override
-    public void upgrade() {
-        super.upgrade();
-        setDamage(UPGRADED_DAMAGE);
-    }
+ 
+public void upgrade() {
+    super.upgrade();
+    setDamage(UPGRADED_DAMAGE);
+}
 
     @Override
     public void applyEffect(Player player, Enemy target) {

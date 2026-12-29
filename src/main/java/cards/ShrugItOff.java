@@ -8,7 +8,7 @@ public class ShrugItOff extends SkillCard {
     private final int blocks = 8;
 
     public ShrugItOff() {
-        super("Shrug It Off", 1, Rarity.COMMON);
+        super("Shrug It Off", 1, Rarity.COMMON,"Gain 8 Block. Draw 1 card");
     }
 
     @Override

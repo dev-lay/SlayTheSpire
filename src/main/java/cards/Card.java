@@ -10,8 +10,8 @@ public abstract class Card implements CardCommand {
     private boolean upgraded;
     private final CardType type;
     private final Rarity rarity;
-
-    protected Card(String name, int energyCost, CardType type, Rarity rarity) {
+    private final String description;
+    protected Card(String name, int energyCost, CardType type, Rarity rarity,String description) {
         if (energyCost < 0 || energyCost > 3) {
             throw new IllegalArgumentException("Energy cost must be 0-3");
         }
@@ -19,6 +19,7 @@ public abstract class Card implements CardCommand {
         this.energyCost = energyCost;
         this.type = type;
         this.rarity = rarity;
+        this.description=description;
     }
 
     public abstract void applyEffect(Player player, Enemy target);
@@ -37,4 +38,5 @@ public abstract class Card implements CardCommand {
     public boolean isUpgraded() { return upgraded; }
     public CardType getType() { return type; }
     public Rarity getRarity() { return rarity; }
+    public String getDescription(){return description;}
 }

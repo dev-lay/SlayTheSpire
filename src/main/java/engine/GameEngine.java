@@ -183,6 +183,16 @@ public class GameEngine {
         nodeUsed = true;
         return true;
     }
+   public boolean upgradeCard(Card card) {
+    if (player == null || currentNode == null
+            || currentNode.getNodeType() != NodeType.CAMPFIRE
+            || isInCombat() || nodeUsed) return false;
+    if (!player.getDeck().contains(card)) return false;
+    if (card.isUpgraded()) return false; 
+    card.upgrade();
+    nodeUsed = true;
+    return true;
+}
 
     // ---------- save and load ----------
 

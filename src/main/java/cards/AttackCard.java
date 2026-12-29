@@ -7,12 +7,15 @@ public abstract class AttackCard extends Card {
     private int damage;
     private DamageStrategy strategy;
 
-    public AttackCard(String name, int energyCost, Rarity rarity, int damage) {
-        super(name, energyCost, CardType.ATTACK, rarity);
+    public AttackCard(String name, int energyCost, Rarity rarity, int damage,String description) {
+        super(name, energyCost, CardType.ATTACK, rarity,description);
         this.damage = damage;
         this.strategy = new FlatDamageStrategy(damage);
     }
-
+@Override
+public String getDescription() {
+    return "Deal " + getDamage() + " damage";
+}
     public int calculateDamage(int strength) {
         return strategy.calculate(strength, 0);
     }

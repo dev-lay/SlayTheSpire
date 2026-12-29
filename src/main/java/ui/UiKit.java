@@ -16,7 +16,7 @@ public final class UiKit {
     static int block(Enemy e)        { return e.getBlock(); }
     static String intent(Enemy e)    { return String.valueOf(e.getIntent()); }
     static String name(Card c)       { return c.getName(); }
-    static String text(Card c)       { return c.getType()+ " • " +c.getRarity(); }
+    static String text(Card c)       { return c.getType()+ " • " +c.getDescription(); }
     public static javafx.scene.Cursor cursor() { return Icons.cursor(); }
 
     static Label label(String text, String style) {
