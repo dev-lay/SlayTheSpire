@@ -3,8 +3,7 @@ package persistence;
 import cards.*;
 import entities.Player;
 import map.SpireMapNode;
-import relics.BurningBlood;
-import relics.Relic;
+import relics.*;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -29,7 +28,6 @@ public class SaveManager {
         }
     }
 
-
     public void saveRun(Player player, SpireMapNode currentNode) {
         List<String> lines = new ArrayList<>();
         lines.add("name=" + player.getName());
@@ -41,7 +39,7 @@ public class SaveManager {
 
         List<String> cardNames = new ArrayList<>();
         for (Card c : player.getDeck()) {
-            cardNames.add(c.getClass().getSimpleName());
+            cardNames.add(c.getClass().getSimpleName() + (c.isUpgraded() ? "+" : ""));
         }
         lines.add("cards=" + String.join(",", cardNames));
 
@@ -75,13 +73,13 @@ public class SaveManager {
         if (data == null) return null;
 
         Player p = new Player(data.get("name"), Integer.parseInt(data.get("maxHp")));
-
-        int savedHp = Integer.parseInt(data.get("hp"));
-        p.takeDamage(p.getMaxHp() - savedHp);
-
+        p.takeDamage(p.getMaxHp() - Integer.parseInt(data.get("hp")));
         p.setGold(Integer.parseInt(data.get("gold")));
+
         for (String name : splitList(data.get("cards"))) {
-            p.addCard(createCard(name));
+            Card card = createCard(name.replace("+", ""));
+            if (name.endsWith("+")) card.upgrade();
+            p.addCard(card);
         }
         for (String name : splitList(data.get("relics"))) {
             p.addRelic(createRelic(name));
@@ -98,8 +96,6 @@ public class SaveManager {
         return new int[]{floor, position};
     }
 
-    // ---------- history ----------
-
     public void appendRunHistory(String summary) {
         try {
             Files.writeString(HISTORY_FILE, summary + System.lineSeparator(),
@@ -108,8 +104,6 @@ public class SaveManager {
             System.out.println("History error: " + e.getMessage());
         }
     }
-
-    // ---------- unlocked cards ----------
 
     public void saveUnlockedCards(List<String> cardNames) {
         try {
@@ -132,8 +126,6 @@ public class SaveManager {
         return result;
     }
 
-    // ---------- helpers ----------
-
     private Map<String, String> readRunFile() {
         if (!Files.exists(RUN_FILE)) return null;
         try {
@@ -151,7 +143,6 @@ public class SaveManager {
         }
     }
 
-    /** "Strike,Defend" -> [Strike, Defend]. Empty text -> empty list. */
     private List<String> splitList(String value) {
         List<String> result = new ArrayList<>();
         if (value == null || value.isBlank()) return result;
@@ -161,22 +152,23 @@ public class SaveManager {
         return result;
     }
 
-    // name -> NEW object. Every card class needs one line here.
     private Card createCard(String name) {
-        switch (name) {
-            case "Strike":     return new Strike();
-            case "Defend":     return new Defend();
-            case "ShrugItOff": return new ShrugItOff();
-            case "HeavyBlade": return new HeavyBlade();
-            case "DemonForm":  return new DemonForm();
-            default: throw new IllegalArgumentException("Unknown card in save: " + name);
-        }
+        return switch (name) {
+            case "Strike" -> new Strike();
+            case "Defend" -> new Defend();
+            case "ShrugItOff" -> new ShrugItOff();
+            case "HeavyBlade" -> new HeavyBlade();
+            case "DemonForm" -> new DemonForm();
+            default -> throw new IllegalArgumentException("Unknown card in save: " + name);
+        };
     }
 
     private Relic createRelic(String name) {
-        switch (name) {
-            case "BurningBlood": return new BurningBlood();
-            default: throw new IllegalArgumentException("Unknown relic in save: " + name);
-        }
+        return switch (name) {
+            case "BurningBlood" -> new BurningBlood();
+            case "Vajra" -> new Vajra();
+            case "Anchor" -> new Anchor();
+            default -> throw new IllegalArgumentException("Unknown relic in save: " + name);
+        };
     }
 }

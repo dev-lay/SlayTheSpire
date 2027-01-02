@@ -4,30 +4,32 @@ import cards.*;
 import deck.DeckManager;
 import entities.*;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Random;
+import java.util.Set;
 import map.CombatNode;
 import map.NodeType;
 import map.SpireMapNode;
 import persistence.SaveManager;
-import relics.BurningBlood;
-import relics.Relic;
+import boss.Guardian;
+import enemies.GremlinNob;
+import relics.*;
 
 public class GameEngine {
     private static final int HAND_SIZE = 5;
     private static final int STARTING_HP = 80;
 
+    private final SaveManager saveManager = new SaveManager();
+    private final Random random = new Random();
+
     private Player player;
     private DeckManager deckManager;
     private List<SpireMapNode> map;
-    private SaveManager saveManager;
     private SpireMapNode currentNode;
     private Enemy currentEnemy;
     private boolean victory;
     private boolean nodeUsed;
-
-    public GameEngine() {
-        saveManager = new SaveManager();
-    }
 
     // ---------- run setup ----------
 
@@ -47,6 +49,7 @@ public class GameEngine {
         currentEnemy = null;
         victory = false;
         nodeUsed = false;
+        persist();
     }
 
     // ---------- getters ----------
@@ -82,8 +85,10 @@ public class GameEngine {
         currentNode = node;
         nodeUsed = false;
         node.markVisited();
-        if (node instanceof CombatNode) {
-            startCombat((CombatNode) node);
+        if (node instanceof CombatNode combat) {
+            startCombat(combat);
+        } else {
+            persist();
         }
     }
 
@@ -96,10 +101,14 @@ public class GameEngine {
         }
         currentEnemy = enemies.get(0);
         deckManager.startCombat(player.getDeck());
+        for (Card c : player.getDeck()) {
+            if (c instanceof DemonForm form) form.reset();
+        }
+        startPlayerTurn();
+        
         for (Relic r : player.getRelics()) {
             r.onCombatStart(player);
         }
-        startPlayerTurn();
     }
 
     private void startPlayerTurn() {
@@ -119,8 +128,15 @@ public class GameEngine {
         player.spendEnergy(c.getEnergyCost());
         c.applyEffect(player, currentEnemy);
         deckManager.playFromHand(c);
+        if (c.getType() == CardType.SKILL && currentEnemy instanceof GremlinNob nob) {
+            nob.onSkillPlayed();
+        }
+        if (c.getType() == CardType.ATTACK && currentEnemy instanceof Guardian guardian) {
+            guardian.onAttacked(player); // Thorns
+        }
 
-        if (currentEnemy.isDead()) endCombat(true);
+        if (player.isDead()) endCombat(false);
+        else if (currentEnemy.isDead()) endCombat(true);
         return true;
     }
 
@@ -142,13 +158,14 @@ public class GameEngine {
     }
 
     private void endCombat(boolean won) {
-        if (won && !player.isDead()) {
+        if (won) {
             CombatNode node = (CombatNode) currentNode;
             player.setGold(player.getGold() + node.getGold());
             for (Relic r : player.getRelics()) {
                 r.onCombatWin(player);
             }
             if (node.getNodeType() == NodeType.BOSS) victory = true;
+            else giveRewards(node.getNodeType());
         }
         player.addStatus("Strength", -player.getStatusStacks("Strength"));
         currentEnemy = null;
@@ -158,6 +175,26 @@ public class GameEngine {
                     + (victory ? "Victory" : "Defeat")
                     + " - floor " + currentNode.getFloor());
             saveManager.deleteSave();
+        } else {
+            persist();
+        }
+    }
+
+    // every win gives a card, elites also give a relic
+    private void giveRewards(NodeType type) {
+        Card[] cards = { new Strike(), new Defend(), new ShrugItOff(),
+                         new HeavyBlade(), new DemonForm() };
+        player.addCard(cards[random.nextInt(cards.length)]);
+
+        if (type == NodeType.ELITE) {
+            for (Relic relic : new Relic[]{ new Vajra(), new Anchor() }) {
+                boolean owned = player.getRelics().stream()
+                        .anyMatch(r -> r.getClass() == relic.getClass());
+                if (!owned) {
+                    player.addRelic(relic);
+                    break;
+                }
+            }
         }
     }
 
@@ -173,6 +210,7 @@ public class GameEngine {
         if (player.getGold() < price) return false;
         player.setGold(player.getGold() - price);
         player.addCard(card);
+        persist();
         return true;
     }
 
@@ -181,29 +219,34 @@ public class GameEngine {
         if (nodeUsed) return false;
         player.heal(player.getMaxHp() * 30 / 100);
         nodeUsed = true;
+        persist();
         return true;
     }
-   public boolean upgradeCard(Card card) {
-    if (player == null || currentNode == null
-            || currentNode.getNodeType() != NodeType.CAMPFIRE
-            || isInCombat() || nodeUsed) return false;
-    if (!player.getDeck().contains(card)) return false;
-    if (card.isUpgraded()) return false; 
-    card.upgrade();
-    nodeUsed = true;
-    return true;
-}
+
+    public boolean upgradeCard(Card card) {
+        if (player == null || currentNode == null
+                || currentNode.getNodeType() != NodeType.CAMPFIRE
+                || isInCombat() || nodeUsed) return false;
+        if (!player.getDeck().contains(card) || card.isUpgraded()) return false;
+        card.upgrade();
+        nodeUsed = true;
+        persist();
+        return true;
+    }
 
     // ---------- save and load ----------
 
-    public boolean hasSave() {
-        return saveManager.hasSave();
+    private void persist() {
+        saveManager.saveRun(player, currentNode);
+        Set<String> unlocked = new LinkedHashSet<>(saveManager.loadUnlockedCards());
+        for (Card c : player.getDeck()) {
+            unlocked.add(c.getClass().getSimpleName());
+        }
+        saveManager.saveUnlockedCards(new ArrayList<>(unlocked));
     }
 
-    public boolean saveGame() {
-        if (player == null || isInCombat() || isGameOver()) return false;
-        saveManager.saveRun(player, currentNode);
-        return true;
+    public boolean hasSave() {
+        return saveManager.hasSave();
     }
 
     public boolean loadGame() {
@@ -216,7 +259,7 @@ public class GameEngine {
         currentEnemy = null;
         victory = false;
         currentNode = null;
-        nodeUsed = false;
+        nodeUsed = true; 
 
         int[] pos = saveManager.loadSavedPosition();
         if (pos != null) {
